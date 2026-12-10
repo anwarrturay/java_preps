@@ -5,26 +5,58 @@
 // import java.util.Iterator;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
 
+        Scanner scanner = new Scanner(System.in);
         ArrayList<Student> students = new ArrayList<>();
+        HashSet<Integer> rId = new HashSet<>();
+        HashMap<Integer, Student> ss = new HashMap<>();
+        ArrayList<Student> studentsByAge = new ArrayList<>();
+        ArrayList<Student> studentsByGrade = new ArrayList<>();
 
-        students.add(new Student("John", 25, 90.0));
-        students.add(new Student("Mary", 21, 89.7));
-        students.add(new Student("David", 23, 67.6));
-        students.add(new Student("Joseph", 27, 78.5));
-        students.add(new Student("Sarah", 19, 95.0));
+
+        students.add(new Student("John", 25, 90.0, 8028));
+        students.add(new Student("Mary", 21, 89.7, 8104));
+        students.add(new Student("David", 23, 67.6, 8410));
+        students.add(new Student("Joseph", 27, 78.5, 7815));
+        students.add(new Student("Sarah", 19, 95.0, 7723));
+
+        for (Student s : students) {
+            rId.add(s.registrationNumber);
+            ss.put(s.registrationNumber, s);
+        }
 
         // Custom Sorting with Comparator by age.
-        students.sort((student1, student2) -> Integer.compare(student1.age, student2.age));
-        for (Student s : students) {
-            System.out.println(
-                    s.name + " - " + s.age + " - " + s.grade);
+        studentsByAge.sort((student1, student2) -> Integer.compare(student1.age, student2.age));
+        // Sorting students by grade using a comparator.
+        studentsByGrade.sort((s1, s2) -> Double.compare(s1.grade, s2.grade));
+
+        System.out.println("Search a student using their registration Number: ");
+        if(scanner.hasNextInt()){
+            int input = scanner.nextInt();
+            Student foundStudent = ss.get(input);
+            if (foundStudent != null) {
+                System.out.println("Found student with registration number " + input + ": {" + foundStudent.name + " - " +foundStudent.age + " - "+ foundStudent.registrationNumber + " - "+foundStudent.grade + " }");
+            } else {
+                System.out.println("No student found with registration number " + input);
+            }
+        }else{
+            System.out.println("Kindly enter a valid number");
         }
+        
+        for(Student s: students){
+            System.out.println(s.name + " - " +s.age + " - " +s.registrationNumber + " - " +s.grade);
+        }
+
+        scanner.close();
+
     }
-};
+}
 
 // Storage<String> d = new Storage<>();
 // d.setData("Sadat Turay");
