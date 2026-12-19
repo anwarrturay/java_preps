@@ -1,3 +1,4 @@
+package collections;
 public class Student {
     String name;
     int age;

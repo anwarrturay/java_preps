@@ -1,3 +1,4 @@
+package collections;
 public class Box<T> {
     private T value;
 

@@ -1,3 +1,4 @@
+package collections;
 public class Storage<T> {
     private T data;
 
